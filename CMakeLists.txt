@@ -40,7 +40,7 @@ add_definitions(-DBOOST_FILESYSTEM_NO_DEPRECATED -DBOOST_COROUTINES_NO_DEPRECATI
 # TODO: When using clang, use -Wno-gnu-statement-expression: Necessary to prevent warning spam when using clang and the assert macro
 # TODO: When using clang, -Weverything
 #set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -fstrict-aliasing -Wpedantic -Wfatal-errors -Wdocumentation")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -fstrict-aliasing -Wpedantic")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -fstrict-aliasing -Wpedantic")# -lcryptopp -llibboost_program_options-mt 
 
 set(BOOST_COMPONENTS context filesystem iostreams program_options thread)
 find_package(Boost 1.84.0 REQUIRED COMPONENTS ${BOOST_COMPONENTS})
@@ -103,6 +103,6 @@ add_subdirectory(source)
 add_subdirectory(data/nand_archives)
 if(NOT ANDROID)
     add_subdirectory(tools/3dsx_to_cia)
-    #add_subdirectory(tools/embed_title)
-    #add_subdirectory(tools/install_cia)
+    add_subdirectory(tools/embed_title)
+    add_subdirectory(tools/install_cia)
 endif()

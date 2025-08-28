@@ -1,4 +1,41 @@
 add_executable(install_cia main.cpp)
-target_link_libraries(install_cia PRIVATE framework platform cryptopp boost_program_options boost_filesystem boost_system)
+
+find_library(fmt_options_LIB fmt /usr/lib /usr/local/lib /opt/homebrew/lib)
+if(NOT fmt_options_LIB)
+    message(FATAL_ERROR "fmt is not found!")
+endif()
+target_link_libraries(install_cia PRIVATE ${fmt_options_LIB})
+
+find_path(CRYPTOPP_INCLUDE cryptopp/cryptlib.h /usr/include /usr/local/include /opt/homebrew/include)
+find_library(CRYPTOPP_LIB cryptopp /usr/lib /usr/local/lib /opt/homebrew/lib)
+if(NOT CRYPTOPP_INCLUDE OR NOT CRYPTOPP_LIB)
+    message(FATAL_ERROR "Crypto++ is not found!")
+endif()
+target_link_libraries(install_cia PRIVATE ${CRYPTOPP_LIB})
+target_include_directories(install_cia PRIVATE ${CRYPTOPP_INCLUDE})
+
+find_path(boost_options_INCLUDE boost/program_options.hpp /usr/include /usr/local/include /opt/homebrew/include)
+find_library(boost_options_LIB boost_program_options-mt /usr/lib /usr/local/lib /opt/homebrew/lib)
+if(NOT boost_options_INCLUDE OR NOT boost_options_LIB)
+    message(FATAL_ERROR "boost_options is not found!")
+endif()
+target_link_libraries(install_cia PRIVATE ${boost_options_LIB})
+target_include_directories(install_cia PRIVATE ${boost_options_INCLUDE})
+
+find_library(boost_filesystem_LIB boost_filesystem-mt /usr/lib /usr/local/lib /opt/homebrew/lib)
+if(NOT boost_filesystem_LIB)
+    message(FATAL_ERROR "boost_filesystem is not found!")
+endif()
+target_link_libraries(install_cia PRIVATE ${boost_filesystem_LIB})
+
+# find_path(boost_system_INCLUDE boost/system.hpp /usr/include /usr/local/include /opt/homebrew/include)
+# find_library(boost_system_LIB boost_system-mt /usr/lib /usr/local/lib /opt/homebrew/lib)
+# if(NOT boost_system_INCLUDE OR NOT boost_system_LIB)
+#     message(FATAL_ERROR "boost_system is not found!")
+# endif()
+# target_link_libraries(install_cia PRIVATE ${boost_system_LIB})
+# target_include_directories(install_cia PRIVATE ${boost_system_INCLUDE})
+
+target_link_libraries(install_cia PRIVATE framework platform cryptopp ) # boost_program_options boost_filesystem boost_system
 target_link_libraries(install_cia PRIVATE fmt::fmt)
-target_link_libraries(install_cia PRIVATE cryptopp::cryptopp-static)
+# target_link_libraries(install_cia PRIVATE cryptopp::cryptopp-static)

@@ -6,7 +6,8 @@
 #include <boost/program_options.hpp>
 #include <boost/filesystem.hpp>
 
-#include <fmt/fmt.h>
+#include <fmt/format.h>
+#include <framework/meta_tools.hpp>
 
 #include <iostream>
 #include <fstream>
@@ -78,5 +79,5 @@ int main(int argc, char* argv[]) {
 
     boost::filesystem::copy(in_filename, out_filename);
 
-    std::cout << fmt::format("{:08x} {:08x} {} {}", titleid_high, titleid_low, title, out_filename.c_str()) << std::endl;
+    std::cout << fmt::format("{:08x} {:08x} {} {}", titleid_high, titleid_low, title, fmt::ptr(out_filename.c_str())) << std::endl;
 }
