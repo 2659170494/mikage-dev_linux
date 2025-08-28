@@ -3,6 +3,10 @@
 
 #include "device_manager.hpp"
 
+#ifdef _WIN32
+#include <windows.h> // Required for GetModuleHandleA
+#endif
+
 #include <spdlog/logger.h>
 
 #include <range/v3/algorithm/find_if.hpp>
@@ -51,7 +55,9 @@ VulkanInstanceManager::VulkanInstanceManager(spdlog::logger& logger, const char*
 }
 
 bool IsRenderDocActive() {
+    #ifndef _WIN32
     // Check if the RenderDoc shared library is loaded (note the use of RTLD_NOLOAD)
+
 
     auto renderdoc_so = dlopen("librenderdoc.so", RTLD_NOW | RTLD_NOLOAD);
     if (!renderdoc_so) {
@@ -63,6 +69,11 @@ bool IsRenderDocActive() {
         dlclose(renderdoc_so);
     }
     return is_active;
+    #else
+    // Check if the RenderDoc DLL is loaded on Windows
+    auto renderdoc_dll = GetModuleHandleA("renderdoc.dll");
+    return renderdoc_dll != nullptr;
+    #endif
 }
 
 VulkanDeviceManager::VulkanDeviceManager(VulkanInstanceManager& instance, spdlog::logger& logger, vk::SurfaceKHR surface, bool is_wayland) {

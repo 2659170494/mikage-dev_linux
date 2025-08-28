@@ -8,7 +8,7 @@ project(video_core LANGUAGES CXX)
 
 add_subdirectory(utils/vulkan_utils)
 
-add_library(video_core SHARED)
+add_library(video_core STATIC)
 
 target_sources(video_core PRIVATE
     src/core/hw/gpu.cpp

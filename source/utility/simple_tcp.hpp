@@ -1,6 +1,8 @@
 #pragma once
 
 #include <boost/asio/ip/tcp.hpp>
+#include <winsock2.h>
+#include <mswsock.h> // For AcceptEx and GetAcceptExSockaddrs
 
 class SimpleTCPServer {
 protected:

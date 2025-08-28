@@ -87,7 +87,11 @@ if (STD_FILESYSTEM_LIBRARY)
     target_link_libraries(mikage PRIVATE ${STD_FILESYSTEM_LIBRARY})
 endif ()
 
-
+find_library(libunwind_LIB unwind /usr/lib /usr/local/lib /opt/homebrew/lib)
+if(NOT libunwind_LIB)
+    message(FATAL_ERROR "libunwind is not found!")
+endif()
+target_link_libraries(mikage PRIVATE ${libunwind_LIB})
 
 target_link_libraries(mikage PRIVATE Boost::boost Boost::context Boost::filesystem Boost::iostreams Boost::program_options Boost::thread)
 
@@ -101,3 +105,5 @@ target_link_libraries(mikage PRIVATE SDL2::SDL2)
 target_link_libraries(mikage PRIVATE spdlog::spdlog)
 target_link_libraries(mikage PRIVATE Tracy::TracyClient)
 
+target_link_libraries(mikage PRIVATE Ws2_32)
+target_link_libraries(mikage PRIVATE Mswsock)
